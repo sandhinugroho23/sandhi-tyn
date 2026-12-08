@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>Sandhi-tyn</title>
+  <link rel="icon" type="image/jpg" href="assets/g1.jpeg" />
+  <meta name="description"
+    content="Ruang editorial pribadi untuk membaca artikel, catatan pemikiran, serta mengenal profil penulis." />
+
+  <!-- Editorial & UI Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=25" />
+</head>
+
+<body>
+  <!-- Subtle editorial background texture -->
+  <div class="bg-ambient" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       FLOATING PILL NAVBAR — SCROLL & CLICK TOGGLE
+       Collapses to S logo only on scroll; click expands nav items;
+       scrolling down again collapses back to S logo only
+       ========================================================= -->
+  <header class="navbar-anchor" id="navbarAnchor">
+    <nav class="floating-pill-nav" id="floatingNav" aria-label="Navigasi Utama" data-collapsed="false">
+      <!-- S Monogram Button (always visible; acts as toggle when collapsed) -->
+      <button type="button" class="nav-logo-btn" id="navLogoBtn" aria-expanded="true" aria-controls="navCollapsible"
+        aria-label="Toggle menu navigasi" title="Klik untuk membuka/menutup navigasi">
+        <span class="s-monogram" aria-hidden="true">S</span>
+        <span class="logo-pulse-dot" aria-hidden="true"></span>
+      </button>
+
+      <!-- Collapsible Navigation Items -->
+      <div class="nav-collapsible" id="navCollapsible">
+        <div class="nav-collapsible-inner">
+          <ul class="nav-links" role="menubar">
+            <li role="none">
+              <a href="#hero" class="nav-link active" data-section="hero" role="menuitem">Beranda</a>
+            </li>
+            <li role="none">
+              <a href="#articles" class="nav-link" data-section="articles" role="menuitem">Artikel</a>
+            </li>
+            <li role="none">
+              <a href="#profile" class="nav-link" data-section="profile" role="menuitem">Profil</a>
+            </li>
+            <li role="none">
+              <a href="#contact" class="nav-link" data-section="contact" role="menuitem">Kontak</a>
+            </li>
+          </ul>
+
+          <span class="nav-divider" aria-hidden="true"></span>
+
+          <div class="nav-actions">
+            <button type="button" class="nav-icon-btn" id="navSearchTrigger" title="Cari artikel (Ctrl + K)"
+              aria-label="Cari artikel">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+
+            <button type="button" class="nav-icon-btn" id="themeToggleBtn" title="Ubah tema terang/gelap"
+              aria-label="Ubah tema terang atau gelap">
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="nav-cta-btn" id="navWriteBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Tulis</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section class="hero-section container" id="hero">
+      <div class="page-box">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-pill">
+              <span class="status-dot"></span>
+              <span id="heroBadgeText">Jurnal Pribadi &amp; Arsip Artikel</span>
+            </div>
+
+            <h1 class="hero-title">
+              Gagasan yang ditulis,
+              <span class="serif-italic">dirawat</span>, dan dibagikan.
+            </h1>
+
+            <p class="hero-subtitle" id="heroIntroText">
+              Selamat datang di ruang tulis pribadi saya. Tempat berkumpulnya artikel dan dokumen seputar teknologi web,
+              desain
+              antarmuka,Perpustakaan,dan catatan belajar.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#articles" class="btn btn-primary">
+                <span>Jelajahi Artikel</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <button type="button" class="btn btn-secondary" id="heroAddArticleBtn">
+                + Tempatkan Artikel Baru
+              </button>
+              <a href="#profile" class="btn btn-ghost">Kenali Penulis</a>
+            </div>
+
+            <div class="hero-meta-strip">
+              <div class="meta-stat">
+                <span class="meta-stat-value" id="statTotalArticles">0</span>
+                <span class="meta-stat-label">Total Koleksi</span>
+              </div>
+              <div class="meta-divider"></div>
+              <div class="meta-stat">
+                <span class="meta-stat-value" id="statTotalTopics">0</span>
+                <span class="meta-stat-label">Topik Pilihan</span>
+              </div>
+              <div class="meta-divider"></div>
+              <div class="meta-stat">
+                <span class="meta-stat-value" id="statTotalReadTime">0 mnt</span>
+                <span class="meta-stat-label">Total Bacaan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spotlight Featured Article Card -->
+          <aside class="hero-spotlight" id="heroSpotlight" aria-label="Artikel Pilihan">
+            <!-- Populated dynamically by app.js -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aesthetic Page Transition: Beranda -> Artikel, Esai & Dokumen -->
+    <div class="section-bridge container" aria-label="Beralih ke bagian Artikel, Esai dan Dokumen">
+      <span class="bridge-wing bridge-wing-left" aria-hidden="true"></span>
+      <a href="#articles" class="bridge-pill">
+        <span class="bridge-index">01 &rarr; 02</span>
+        <span class="bridge-ornament" aria-hidden="true">&#10022;</span>
+        <span class="bridge-label">Artikel, Esai &amp; Dokumen</span>
+      </a>
+      <span class="bridge-wing bridge-wing-right" aria-hidden="true"></span>
+    </div>
+
+    <!-- =========================================================
+         ARTICLES, ESSAYS & DOCUMENTS SECTION
+         ========================================================= -->
+    <section class="articles-section container" id="articles">
+      <div class="page-box">
+        <div class="section-header articles-header">
+          <div class="articles-header-copy">
+            <span class="section-kicker">KOLEKSI TULISAN DAN DOKUMEN</span>
+            <h2 class="section-title">Artikel, Esai &amp; Dokumen</h2>
+            <p class="articles-header-desc">
+              Ruang arsip tulisan, gambar, video, dan tautan dokumen pilihan yang dapat dibaca atau diunduh.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter, Search & Sort Bar -->
+        <div class="articles-toolbar">
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Filter kategori artikel">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-box">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="articleSearchInput" placeholder="Cari judul, isi, atau tag..."
+                aria-label="Cari artikel" />
+              <kbd class="kbd-hint">/</kbd>
+            </div>
+
+            <button type="button" class="bookmark-filter-btn" id="bookmarkFilterBtn" aria-pressed="false"
+              title="Tampilkan artikel tersimpan">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>Tersimpan</span>
+              <span class="bookmark-count" id="bookmarkCount">0</span>
+            </button>
+
+            <select id="articleSortSelect" class="sort-select" aria-label="Urutkan artikel">
+              <option value="newest">Terbaru</option>
+              <option value="oldest">Terlama</option>
+              <option value="shortest">Bacaan Singkat</option>
+              <option value="longest">Bacaan Mendalam</option>
+            </select>
+
+            <button type="button" class="btn btn-primary btn-sm toolbar-add-btn" id="addArticleBtn">
+              + Tambahkan
+            </button>
+          </div>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="articles-grid" id="articlesGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Pagination (max 3 items per page) -->
+        <nav class="articles-pagination hidden" id="articlesPagination"
+          aria-label="Navigasi halaman koleksi tulisan dan dokumen">
+          <button type="button" class="page-nav-btn" id="prevPageBtn" aria-label="Halaman sebelumnya"
+            title="Halaman sebelumnya">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <div class="pagination-pages" id="paginationPages"></div>
+          <button type="button" class="page-nav-btn" id="nextPageBtn" aria-label="Halaman berikutnya"
+            title="Halaman berikutnya">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </nav>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="articlesEmptyState">
+          <div class="empty-icon">✦</div>
+          <h3>Belum ada artikel yang cocok</h3>
+          <p>Coba ubah kata kunci pencarian, pilih kategori lain, atau tambahkan artikel baru milikmu.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn">Reset Filter</button>
+            <button type="button" class="btn btn-primary btn-sm" id="emptyAddBtn">+ Tambahkan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aesthetic Page Transition: Artikel -> Profil -->
+    <div class="section-bridge container" aria-label="Beralih ke bagian Profil">
+      <span class="bridge-wing bridge-wing-left" aria-hidden="true"></span>
+      <a href="#profile" class="bridge-pill">
+        <span class="bridge-index">02 &rarr; 03</span>
+        <span class="bridge-ornament" aria-hidden="true">&#10022;</span>
+        <span class="bridge-label">Profil Penulis</span>
+      </a>
+      <span class="bridge-wing bridge-wing-right" aria-hidden="true"></span>
+    </div>
+
+    <!-- =========================================================
+         PROFILE SECTION (Bento Editorial Layout)
+         ========================================================= -->
+    <section class="profile-section container" id="profile">
+      <div class="page-box">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">TENTANG PENULIS</span>
+            <h2 class="section-title">Profil &amp; Latar Belakang</h2>
+          </div>
+
+          <div class="section-header-actions">
+            <div class="profile-tabs" id="profileTabs" role="tablist" aria-label="Halaman profil">
+              <button type="button" class="profile-tab-btn active" data-profile-view="all" role="tab"
+                aria-selected="true">Ringkasan</button>
+              <button type="button" class="profile-tab-btn" data-profile-view="hobbies" role="tab"
+                aria-selected="false">Hobi</button>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-sm" id="editProfileBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              <span>Edit Profil</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="profile-bento" id="profileBento" data-profile-view="all">
+          <!-- Main Identity Card -->
+          <article class="bento-card bento-identity">
+            <div class="identity-top">
+              <div class="author-avatar" id="profileAvatar">
+                <img src="assets/g1.jpeg" alt="Sandhi" />
+              </div>
+              <div class="identity-badges">
+                <span class="availability-pill" id="profileStatus">● Terbuka untuk kolaborasi</span>
+                <span class="location-pill" id="profileLocation">Indonesia</span>
+              </div>
+            </div>
+
+            <div class="identity-body">
+              <h3 class="author-name" id="profileName">Sandhi</h3>
+              <p class="author-role" id="profileRole">Pengembang Web, Desainer UI/UX &amp; Penulis Teknis</p>
+              <p class="author-bio" id="profileBio">
+                Saya menulis untuk menjernihkan pikiran dan mendokumentasikan hal-hal yang saya pelajari di dunia
+                pengembangan web, antarmuka pengguna, dan rekayasa perangkat lunak.
+              </p>
+            </div>
+
+            <div class="identity-links" id="profileSocials">
+              <!-- Rendered dynamically -->
+            </div>
+          </article>
+
+          <!-- Right Stack: Prinsip (Top) + Hobi (Bottom) -->
+          <div class="bento-side-stack">
+            <!-- Writing Philosophy / Quote Card -->
+            <article class="bento-card bento-quote">
+              <span class="bento-label">PRINSIP</span>
+              <blockquote class="editorial-quote" id="profileQuote">
+                “Menulis adalah cara paling jujur untuk menguji apakah kita benar-benar memahami sesuatu.”
+              </blockquote>
+              <p class="quote-caption" id="profileQuoteNote">Catatan saya </p>
+            </article>
+
+            <!-- Hobbies Card -->
+            <article class="bento-card bento-hobbies">
+              <div class="bento-card-header">
+                <span class="bento-label">HOBI &amp; KEGIATAN</span>
+                <span class="bento-hint">Aktivitas di luar jam belajar</span>
+              </div>
+              <div class="hobbies-grid" id="profileHobbies">
+                <!-- Rendered dynamically -->
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aesthetic Page Transition: Profil -> Kontak -->
+    <div class="section-bridge container" aria-label="Beralih ke bagian Kontak">
+      <span class="bridge-wing bridge-wing-left" aria-hidden="true"></span>
+      <a href="#contact" class="bridge-pill">
+        <span class="bridge-index">03 &rarr; 04</span>
+        <span class="bridge-ornament" aria-hidden="true">&#10022;</span>
+        <span class="bridge-label">Mari Terhubung</span>
+      </a>
+      <span class="bridge-wing bridge-wing-right" aria-hidden="true"></span>
+    </div>
+
+    <!-- =========================================================
+         CONTACT & FOOTER SECTION
+         ========================================================= -->
+    <section class="contact-section container" id="contact">
+      <div class="contact-card">
+        <div class="contact-content">
+          <span class="section-kicker">MARI TERHUBUNG</span>
+          <h2 class="contact-title">Punya tanggapan atas artikel atau ingin berdiskusi?</h2>
+          <p class="contact-desc">
+            Saya senang menerima masukan, diskusi ide, atau peluang kolaborasi proyek digital.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <button type="button" class="btn btn-primary" id="copyEmailBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span id="contactEmailLabel">halo@sandhi.web.id</span>
+          </button>
+          <a href="#articles" class="btn btn-secondary">Kembali ke Artikel</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-left">
+      <span class="footer-monogram">S</span>
+      <span>&copy; <span id="footerYear"></span> <span id="footerAuthorName">Sandhi</span>. Dibuat untuk membaca dengan
+        tenang.</span>
+    </div>
+    <div class="footer-right">
+      <nav class="footer-socials" id="footerSocials" aria-label="Sosial Media"></nav>
+      <span class="footer-dot" aria-hidden="true">&middot;</span>
+      <span class="shortcut-hint">Tekan <kbd>/</kbd> untuk cari</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       ARTICLE READER MODAL (Distraction-free Reading UX)
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-progress-track" aria-hidden="true">
+      <div class="reader-progress-bar" id="readerProgressBar"></div>
+    </div>
+
+    <div class="reader-shell" id="readerShell">
+      <div class="reader-topbar">
+        <button type="button" class="btn btn-ghost btn-sm" id="closeReaderBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Tutup</span>
+        </button>
+
+        <div class="reader-controls">
+          <div class="font-size-group" role="group" aria-label="Ukuran huruf bacaan">
+            <button type="button" class="reader-ctrl-btn" data-font-size="sm" title="Huruf kecil">A-</button>
+            <button type="button" class="reader-ctrl-btn active" data-font-size="md" title="Huruf sedang">A</button>
+            <button type="button" class="reader-ctrl-btn" data-font-size="lg" title="Huruf besar">A+</button>
+          </div>
+
+          <div class="text-align-group" role="group" aria-label="Perataan paragraf bacaan">
+            <button type="button" class="reader-ctrl-btn active" data-text-align="left" title="Rata Kiri"
+              aria-label="Rata Kiri">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="15" y2="12"></line>
+                <line x1="3" y1="18" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            <button type="button" class="reader-ctrl-btn" data-text-align="center" title="Rata Tengah"
+              aria-label="Rata Tengah">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="6" y1="12" x2="18" y2="12"></line>
+                <line x1="4" y1="18" x2="20" y2="18"></line>
+              </svg>
+            </button>
+            <button type="button" class="reader-ctrl-btn" data-text-align="right" title="Rata Kanan"
+              aria-label="Rata Kanan">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="9" y1="12" x2="21" y2="12"></line>
+                <line x1="6" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <button type="button" class="reader-ctrl-btn" data-text-align="justify" title="Rata Kanan-Kiri (Justify)"
+              aria-label="Rata Kanan-Kiri">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <button type="button" class="reader-ctrl-btn" id="readerBookmarkBtn" title="Simpan artikel">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="reader-ctrl-btn" id="readerEditBtn" title="Edit artikel ini">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="reader-ctrl-btn" id="readerShareBtn" title="Salin ringkasan / tautan">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <article class="reader-article" id="readerArticleBody">
+        <header class="reader-header">
+          <div class="reader-meta">
+            <span class="article-category-badge" id="readerCategory">Kategori</span>
+            <span class="meta-dot">&middot;</span>
+            <time id="readerDate">Tanggal</time>
+            <span class="meta-dot">&middot;</span>
+            <span id="readerReadTime">3 mnt baca</span>
+            <span class="meta-dot">&middot;</span>
+            <span class="view-stat" title="Total dilihat">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span id="readerViews">0 kali dilihat</span>
+            </span>
+          </div>
+          <h1 class="reader-title" id="readerTitle">Judul Artikel</h1>
+          <p class="reader-excerpt" id="readerExcerpt"></p>
+
+          <div class="reader-author-row">
+            <div class="reader-author-chip">
+              <div class="mini-avatar" id="readerAvatar">
+                <img src="assets/g1.jpeg" alt="Sandhi" />
+              </div>
+              <div>
+                <strong id="readerAuthor">Sandhi</strong>
+                <span id="readerAuthorRole">Penulis</span>
+              </div>
+            </div>
+            <div class="reader-tags" id="readerTags"></div>
+          </div>
+        </header>
+
+        <div class="reader-cover hidden" id="readerCoverWrap">
+          <img id="readerCoverImg" src="" alt="" />
+          <button type="button" class="media-download-btn" id="readerCoverDownloadBtn" title="Unduh gambar sampul"
+            aria-label="Unduh gambar sampul">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download</span>
+          </button>
+        </div>
+
+        <div class="reader-video hidden" id="readerVideoWrap"></div>
+
+        <div class="reader-prose font-md" id="readerProse">
+          <!-- Rendered Markdown content -->
+        </div>
+
+        <div class="reader-attachment hidden" id="readerLinkWrap"></div>
+
+        <footer class="reader-footer">
+          <div class="reader-nav-cards">
+            <button type="button" class="reader-nav-btn" id="prevArticleBtn">
+              <span class="nav-dir">&larr; Artikel Sebelumnya</span>
+              <strong id="prevArticleTitle">-</strong>
+            </button>
+            <button type="button" class="reader-nav-btn align-right" id="nextArticleBtn">
+              <span class="nav-dir">Artikel Berikutnya &rarr;</span>
+              <strong id="nextArticleTitle">-</strong>
+            </button>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AUTHOR PASSWORD GATE MODAL
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="dialog-card dialog-sm" id="authDialogCard">
+      <div class="dialog-header">
+        <div class="auth-heading-wrap">
+          <div class="auth-lock-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 id="authModalTitle">Verifikasi Penulis</h2>
+            <p class="dialog-subtitle" id="authModalSubtitle">Masukkan kata sandi untuk mengakses fitur tambah dan
+              kelola artikel.</p>
+          </div>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeAuthModalBtn" aria-label="Tutup">&times;</button>
+      </div>
+
+      <form id="authForm" class="editor-form" autocomplete="off">
+        <div class="form-group">
+          <label for="authPasswordInput">Kata Sandi</label>
+          <div class="password-input-wrap">
+            <input type="password" id="authPasswordInput" required placeholder="Masukkan kata sandi penulis..."
+              autocomplete="current-password" />
+            <button type="button" class="password-toggle-btn" id="toggleAuthPasswordBtn"
+              aria-label="Tampilkan atau sembunyikan kata sandi" title="Tampilkan kata sandi">
+              <svg class="eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="eye-closed hidden" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                </path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+          <p class="auth-error-msg hidden" id="authErrorMsg" role="alert">Kata sandi salah. Silakan coba lagi.</p>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="authRememberSession" checked />
+          <span>Tetap terbuka selama sesi browser ini</span>
+        </label>
+
+        <div class="dialog-footer">
+          <span class="auth-footer-note">Akses dilindungi sandi</span>
+          <div class="dialog-footer-right">
+            <button type="button" class="btn btn-secondary" id="cancelAuthModalBtn">Batal</button>
+            <button type="submit" class="btn btn-primary">Buka Akses</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADD / EDIT ARTICLE MODAL
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="editorModal" role="dialog" aria-modal="true"
+    aria-labelledby="editorModalTitle">
+    <div class="dialog-card dialog-lg">
+      <div class="dialog-header">
+        <div>
+          <h2 id="editorModalTitle">Tambah Artikel Baru</h2>
+          <p class="dialog-subtitle">Tempel atau tulis artikelmu (mendukung format Markdown sederhana seperti
+            <code>## Judul</code>, <code>**tebal**</code>, <code>&gt; kutipan</code>, dan blok kode).
+          </p>
+        </div>
+        <div class="editor-header-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="toggleChangePwdBtn" title="Ubah kata sandi penulis">
+            Ubah Sandi
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="lockEditorBtn" title="Kunci kembali akses penulis">
+            Kunci
+          </button>
+          <button type="button" class="icon-close-btn" id="closeEditorBtn" aria-label="Tutup editor">&times;</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Change Password Panel -->
+      <div class="change-pwd-panel hidden" id="changePasswordPanel">
+        <div class="change-pwd-row">
+          <div class="form-group flex-1">
+            <label for="newAuthorPassword">Kata Sandi Baru (min. 4 karakter)</label>
+            <input type="password" id="newAuthorPassword" placeholder="Masukkan kata sandi baru..."
+              autocomplete="new-password" />
+          </div>
+          <div class="form-group flex-1">
+            <label for="confirmAuthorPassword">Konfirmasi Kata Sandi Baru</label>
+            <input type="password" id="confirmAuthorPassword" placeholder="Ulangi kata sandi baru..."
+              autocomplete="new-password" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="saveNewPasswordBtn">Simpan Sandi</button>
+        </div>
+        <p class="change-pwd-hint" id="changePwdFeedback"></p>
+      </div>
+
+      <form id="articleForm" class="editor-form">
+        <input type="hidden" id="editArticleId" />
+
+        <div class="form-row">
+          <div class="form-group flex-2">
+            <label for="inputTitle">Judul Artikel *</label>
+            <input type="text" id="inputTitle" required placeholder="Contoh: Membangun UI yang Tenang dan Cepat" />
+          </div>
+          <div class="form-group flex-1">
+            <label for="inputCategory">Kategori *</label>
+            <input type="text" id="inputCategory" list="categorySuggestions" required
+              placeholder="Teknologi / Desain / Opini" />
+            <datalist id="categorySuggestions">
+              <option value="Teknologi"></option>
+              <option value="Desain UI/UX"></option>
+              <option value="Tutorial"></option>
+              <option value="Opini"></option>
+              <option value="Catatan Belajar"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="inputDate">Tanggal Terbit</label>
+            <input type="date" id="inputDate" />
+          </div>
+          <div class="form-group flex-1">
+            <label for="inputTags">Tag (pisahkan dengan koma)</label>
+            <input type="text" id="inputTags" placeholder="web, frontend, ux" />
+          </div>
+          <div class="form-group flex-1">
+            <label for="inputCoverUrl">Gambar Sampul (URL / Path Lokal / Unggah)</label>
+            <div class="input-with-btn">
+              <input type="text" id="inputCoverUrl" placeholder="assets/foto.jpg atau https://..." />
+              <button type="button" class="btn btn-outline btn-xs" id="pickCoverFileBtn"
+                title="Pilih gambar dari perangkat">Pilih</button>
+              <input type="file" id="inputCoverFile" accept="image/*" hidden />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="inputVideoUrl">Video (YouTube / Path Lokal / Unggah)</label>
+            <div class="input-with-btn">
+              <input type="text" id="inputVideoUrl" placeholder="assets/video.mp4 atau https://youtu.be/..." />
+              <button type="button" class="btn btn-outline btn-xs" id="pickVideoFileBtn"
+                title="Pilih video dari perangkat">Pilih</button>
+              <input type="file" id="inputVideoFile" accept="video/*" hidden />
+            </div>
+          </div>
+          <div class="form-group flex-1">
+            <label for="inputLinkUrl">Dokumen / Tautan (URL / Path / Unggah)</label>
+            <div class="input-with-btn">
+              <input type="text" id="inputLinkUrl" placeholder="assets/file.pdf atau https://..." />
+              <button type="button" class="btn btn-outline btn-xs" id="pickDocFileBtn"
+                title="Unggah dokumen dari perangkat (PDF, Word, Excel, PPT, dll.)">Pilih</button>
+              <input type="file" id="inputDocFile"
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.csv,.zip,.rar,application/pdf" hidden />
+            </div>
+          </div>
+          <div class="form-group flex-1">
+            <label for="inputLinkLabel">Judul Dokumen / Tautan (opsional)</label>
+            <input type="text" id="inputLinkLabel" placeholder="Buka Dokumen / Referensi" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputExcerpt">Ringkasan Singkat</label>
+          <input type="text" id="inputExcerpt"
+            placeholder="Ringkasan 1-2 kalimat untuk tampil di kartu artikel (otomatis dibuat jika dikosongkan)" />
+        </div>
+
+        <div class="form-group">
+          <div class="label-with-tools">
+            <label for="inputContent">Isi Artikel / Esai / Dokumen *</label>
+            <div class="md-toolbar">
+              <button type="button" class="md-chip" data-md="## ">H2</button>
+              <button type="button" class="md-chip" data-md="**teks tebal**">Bold</button>
+              <button type="button" class="md-chip" data-md="> ">Kutipan</button>
+              <button type="button" class="md-chip" data-md="- ">List</button>
+              <button type="button" class="md-chip" data-md="```\n// kode di sini\n```">Kode</button>
+              <button type="button" class="md-chip md-chip-icon" data-align-wrap="left" title="Paragraf Rata Kiri"
+                aria-label="Paragraf Rata Kiri">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <line x1="3" y1="12" x2="15" y2="12"></line>
+                  <line x1="3" y1="18" x2="18" y2="18"></line>
+                </svg>
+              </button>
+              <button type="button" class="md-chip md-chip-icon" data-align-wrap="center" title="Paragraf Rata Tengah"
+                aria-label="Paragraf Rata Tengah">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <line x1="6" y1="12" x2="18" y2="12"></line>
+                  <line x1="4" y1="18" x2="20" y2="18"></line>
+                </svg>
+              </button>
+              <button type="button" class="md-chip md-chip-icon" data-align-wrap="right" title="Paragraf Rata Kanan"
+                aria-label="Paragraf Rata Kanan">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <line x1="9" y1="12" x2="21" y2="12"></line>
+                  <line x1="6" y1="18" x2="21" y2="18"></line>
+                </svg>
+              </button>
+              <button type="button" class="md-chip md-chip-icon" data-align-wrap="justify"
+                title="Paragraf Rata Kanan-Kiri (Justify)" aria-label="Paragraf Rata Kanan-Kiri">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                  <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+              </button>
+              <button type="button" class="md-chip" data-md="![Keterangan gambar](assets/)">+ Gambar</button>
+              <button type="button" class="md-chip" data-md="@[video](assets/)">+ Video</button>
+              <button type="button" class="md-chip" data-md="[Judul Tautan](https://)">+ Tautan</button>
+              <button type="button" class="md-chip" id="pickInlineImageBtn"
+                title="Unggah gambar dari komputer ke isi tulisan">Unggah Gambar</button>
+              <button type="button" class="md-chip" id="pickInlineVideoBtn"
+                title="Unggah video dari komputer ke isi tulisan">Unggah Video</button>
+              <button type="button" class="md-chip" id="importDocContentBtn"
+                title="Ambil isi artikel otomatis dari file PDF, Word (.docx), TXT, atau Markdown">Impor
+                Dokumen</button>
+              <input type="file" id="inputInlineImageFile" accept="image/*" hidden />
+              <input type="file" id="inputInlineVideoFile" accept="video/*" hidden />
+              <input type="file" id="inputImportDocFile"
+                accept=".txt,.md,.csv,.html,.htm,.docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                hidden />
+            </div>
+          </div>
+          <textarea id="inputContent" rows="11" required
+            placeholder="Tempel isi artikel yang sudah kamu buat di sini..."></textarea>
+        </div>
+
+        <div class="form-checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="inputFeatured" />
+            <span>Jadikan Artikel Pilihan (Spotlight di halaman utama)</span>
+          </label>
+        </div>
+
+        <div class="dialog-footer">
+          <button type="button" class="btn btn-danger-ghost hidden" id="deleteArticleBtn">Hapus Artikel</button>
+          <div class="dialog-footer-right">
+            <button type="button" class="btn btn-secondary" id="cancelEditorBtn">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Artikel</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       EDIT PROFILE MODAL
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="profileModal" role="dialog" aria-modal="true"
+    aria-labelledby="profileModalTitle">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <div>
+          <h2 id="profileModalTitle">Edit Profil Penulis</h2>
+          <p class="dialog-subtitle">Sesuaikan identitas dan biodata yang tampil di situs.</p>
+        </div>
+        <div class="editor-header-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="lockProfileBtn" title="Kunci kembali akses penulis">
+            Kunci
+          </button>
+          <button type="button" class="icon-close-btn" id="closeProfileModalBtn" aria-label="Tutup">&times;</button>
+        </div>
+      </div>
+
+      <form id="profileForm" class="editor-form">
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="profInputName">Nama Penulis</label>
+            <input type="text" id="profInputName" required />
+          </div>
+          <div class="form-group flex-1">
+            <label for="profInputLocation">Lokasi</label>
+            <input type="text" id="profInputLocation" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="profInputAvatar">Foto Profil (URL atau path lokal)</label>
+          <input type="text" id="profInputAvatar" placeholder="assets/g1.jpeg" />
+        </div>
+
+        <div class="form-group">
+          <label for="profInputRole">Peran / Tagline</label>
+          <input type="text" id="profInputRole" required />
+        </div>
+
+        <div class="form-group">
+          <label for="profInputStatus">Status Ketersediaan</label>
+          <input type="text" id="profInputStatus" />
+        </div>
+
+        <div class="form-group">
+          <label for="profInputBio">Bio Singkat</label>
+          <textarea id="profInputBio" rows="4" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="profInputEmail">Email Kontak</label>
+            <input type="email" id="profInputEmail" />
+          </div>
+          <div class="form-group flex-1">
+            <label for="profInputGithub">URL GitHub</label>
+            <input type="url" id="profInputGithub" placeholder="https://github.com/..." />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="profInputYoutube">URL YouTube</label>
+            <input type="url" id="profInputYoutube" placeholder="https://youtube.com/@..." />
+          </div>
+          <div class="form-group flex-1">
+            <label for="profInputInstagram">URL Instagram</label>
+            <input type="url" id="profInputInstagram" placeholder="https://instagram.com/..." />
+          </div>
+          <div class="form-group flex-1">
+            <label for="profInputTwitter">URL X / Twitter</label>
+            <input type="url" id="profInputTwitter" placeholder="https://x.com/..." />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="profInputQuote">Kutipan / Prinsip</label>
+          <input type="text" id="profInputQuote" />
+        </div>
+
+        <div class="form-group">
+          <label for="profInputHobbies">Hobi &amp; Kegiatan (1 baris per hobi:
+            <code>Ikon | Nama Hobi | Keterangan</code>)</label>
+          <textarea id="profInputHobbies" rows="4"
+            placeholder="✍️ | Menulis Artikel | Menuangkan gagasan..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="profInputSupabaseUrl">Supabase Project URL (Sinkronisasi Realtime)</label>
+            <input type="url" id="profInputSupabaseUrl" placeholder="https://xxxx.supabase.co" />
+          </div>
+          <div class="form-group flex-1">
+            <label for="profInputSupabaseKey">Supabase Anon Key</label>
+            <input type="text" id="profInputSupabaseKey" placeholder="eyJhbGci..." />
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <div class="dialog-footer-left">
+            <button type="button" class="btn btn-outline btn-sm" id="exportArticlesBtn"
+              title="Ekspor seluruh artikel, profil, dan sandi ke file data.js">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Ekspor Data</span>
+            </button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="resetDataBtn"
+              title="Kembalikan artikel dan profil ke data contoh awal">Reset Data Awal</button>
+          </div>
+          <div class="dialog-footer-right">
+            <button type="button" class="btn btn-secondary" id="cancelProfileModalBtn">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Profil</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONFIRM RESET DATA MODAL
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="confirmResetModal" role="dialog" aria-modal="true"
+    aria-labelledby="confirmResetTitle">
+    <div class="dialog-card dialog-sm">
+      <div class="dialog-header">
+        <div class="auth-heading-wrap">
+          <div class="auth-lock-badge danger" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div>
+            <h2 id="confirmResetTitle">Reset Data ke Awal?</h2>
+            <p class="dialog-subtitle">Semua artikel tambahan, perubahan profil, dan daftar tersimpan di browser ini
+              akan dihapus dan dikembalikan ke data awal pada <code>data.js</code>.</p>
+          </div>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeConfirmResetBtn" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="dialog-footer">
+        <span class="auth-footer-note">Tindakan tidak dapat dibatalkan</span>
+        <div class="dialog-footer-right">
+          <button type="button" class="btn btn-secondary" id="cancelConfirmResetBtn">Batal</button>
+          <button type="button" class="btn btn-danger" id="confirmResetBtn">Ya, Reset Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data.js?v=10"></script>
+  <script src="app.js?v=20"></script>
+</body>
+
+</html>
